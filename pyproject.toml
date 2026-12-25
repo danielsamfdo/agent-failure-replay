@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-failure-replay"
+version = "0.1.0"
+description = "Record multi-agent runs as JSONL, replay exact failures deterministically offline, bisect to the first failure, and classify it in one line."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Daniel Sam Pete Thiyagu" },
+]
+keywords = ["ai-agents", "debugging", "replay", "multi-agent", "observability"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+agent-replay = "agent_replay.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_replay"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
